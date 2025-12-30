@@ -1,0 +1,1 @@
+model_name = "loanmodel_v1.pkl"

@@ -1,0 +1,9 @@
+Loans are approved if income is above 40,000 and credit score is above 700.
+
+Government employees get easier approval.
+
+Low credit score below 650 leads to rejection.
+
+Applicants younger than 21 are high risk.
+
+Loan amount should not exceed 10 times annual income.

@@ -1,0 +1,6 @@
+snv/
+__pycache__/
+.git/
+.env
+key.env
+chroma_db/

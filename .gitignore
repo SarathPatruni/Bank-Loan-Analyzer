@@ -1,0 +1,7 @@
+snv/
+__pycache__/
+chroma_db/
+.env
+key.env
+predictions.log
+*.pyc
