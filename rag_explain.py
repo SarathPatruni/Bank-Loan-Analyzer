@@ -2,6 +2,7 @@ import os
 from dotenv import load_dotenv
 load_dotenv("key.env")
 from google import genai
+from google.genai import errors as genai_errors
 from sentence_transformers import SentenceTransformer
 import chromadb
 
@@ -45,11 +46,19 @@ Loan {"APPROVED" if decision==1 else "REJECTED"}
 Explain the decision clearly using the bank policies.
 """
 
-    response = client.models.generate_content(
-        model="models/gemini-flash-latest",
-        contents=prompt
+    try:
+        response = client.models.generate_content(
+            model="models/gemini-flash-latest",
+            contents=prompt
+        )
+        if getattr(response, "text", None):
+            return response.text
+    except genai_errors.APIError:
+        pass
+
+    decision_text = "approved" if decision == 1 else "rejected"
+    return (
+        f"The loan was {decision_text} based on the model's assessment of the "
+        f"customer profile. Relevant policy guidance: {context} "
+        "An AI-generated detailed explanation is temporarily unavailable."
     )
-
-    return response.text
-
-print("Loaded Key", os.getenv("GOOGLE_API_KEY"))
